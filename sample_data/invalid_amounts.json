@@ -1,0 +1,18 @@
+{
+  "policy_number": "POL-2026-0004",
+  "insurer_name": "Demo Shield Insurance",
+  "holder_name": "Aarav Test",
+  "policy_type": "PROPERTY",
+  "start_date": "2026-01-01",
+  "end_date": "2028-01-01",
+  "sum_insured": 500000.00,
+  "premium_amount": 550000.00,
+  "currency": "INR",
+  "nominees": [
+    {
+      "name": "Maya Test",
+      "relationship": "SPOUSE",
+      "share_percent": 100.0
+    }
+  ]
+}

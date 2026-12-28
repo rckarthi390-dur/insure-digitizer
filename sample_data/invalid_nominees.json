@@ -1,0 +1,23 @@
+{
+  "policy_number": "POL-2026-0003",
+  "insurer_name": "Demo Shield Insurance",
+  "holder_name": "Aarav Test",
+  "policy_type": "TERM_LIFE",
+  "start_date": "2026-01-01",
+  "end_date": "2028-01-01",
+  "sum_insured": 1000000.00,
+  "premium_amount": 18000.00,
+  "currency": "INR",
+  "nominees": [
+    {
+      "name": "Maya Test",
+      "relationship": "SPOUSE",
+      "share_percent": 50.0
+    },
+    {
+      "name": "Rohan Test",
+      "relationship": "SIBLING",
+      "share_percent": 35.0
+    }
+  ]
+}

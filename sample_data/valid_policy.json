@@ -1,0 +1,23 @@
+{
+  "policy_number": "  pol-2026-0001 ",
+  "insurer_name": "  Demo Shield Insurance  ",
+  "holder_name": "  Aarav   Test  ",
+  "policy_type": "HEALTH",
+  "start_date": "2026-01-10",
+  "end_date": "2027-01-15",
+  "sum_insured": 500000.00,
+  "premium_amount": 12500.50,
+  "currency": "inr",
+  "nominees": [
+    {
+      "name": "  Maya   Test  ",
+      "relationship": " spouse ",
+      "share_percent": 60.0
+    },
+    {
+      "name": "  Rohan   Test  ",
+      "relationship": " sibling ",
+      "share_percent": 40.0
+    }
+  ]
+}

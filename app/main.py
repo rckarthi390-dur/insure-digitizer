@@ -1,20 +1,19 @@
 from fastapi import FastAPI
 
+from app.config import settings
 from app.schemas import PolicyInput, ValidationResponse
 from app.validators import get_policy_warnings
 
-APP_VERSION = "0.1.0"
-
 app = FastAPI(
-    title="Insure Digitizer - Policy JSON Validator API",
-    version=APP_VERSION,
+    title=settings.app_name,
+    version=settings.app_version,
 )
 
 
 @app.get("/health")
 def health_check() -> dict[str, str]:
     """Return service health status and version."""
-    return {"status": "ok", "version": APP_VERSION}
+    return {"status": "ok", "version": settings.app_version}
 
 
 @app.post("/api/v1/policies/validate", response_model=ValidationResponse)

@@ -1,20 +1,30 @@
+import logging
+
 from fastapi import FastAPI
 
+from app.config import settings
+from app.errors import register_error_handlers
+from app.middleware import register_request_logging
 from app.schemas import PolicyInput, ValidationResponse
 from app.validators import get_policy_warnings
 
-APP_VERSION = "0.1.0"
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s %(message)s",
+)
 
 app = FastAPI(
-    title="Insure Digitizer - Policy JSON Validator API",
-    version=APP_VERSION,
+    title=settings.app_name,
+    version=settings.app_version,
 )
+register_error_handlers(app)
+register_request_logging(app)
 
 
 @app.get("/health")
 def health_check() -> dict[str, str]:
     """Return service health status and version."""
-    return {"status": "ok", "version": APP_VERSION}
+    return {"status": "ok", "version": settings.app_version}
 
 
 @app.post("/api/v1/policies/validate", response_model=ValidationResponse)

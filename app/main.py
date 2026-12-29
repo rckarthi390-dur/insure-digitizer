@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.config import settings
+from app.errors import register_error_handlers
 from app.schemas import PolicyInput, ValidationResponse
 from app.validators import get_policy_warnings
 
@@ -8,6 +9,7 @@ app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
 )
+register_error_handlers(app)
 
 
 @app.get("/health")

@@ -1,15 +1,24 @@
+import logging
+
 from fastapi import FastAPI
 
 from app.config import settings
 from app.errors import register_error_handlers
+from app.middleware import register_request_logging
 from app.schemas import PolicyInput, ValidationResponse
 from app.validators import get_policy_warnings
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(name)s %(message)s",
+)
 
 app = FastAPI(
     title=settings.app_name,
     version=settings.app_version,
 )
 register_error_handlers(app)
+register_request_logging(app)
 
 
 @app.get("/health")

@@ -8,7 +8,10 @@ A FastAPI service using Pydantic v2 to validate, normalize, and check warnings o
 insure-digitizer/
 ├── app/
 │   ├── __init__.py
+│   ├── config.py        # Environment-based app settings
+│   ├── errors.py        # Structured 422 and 500 error handlers
 │   ├── main.py          # FastAPI app and HTTP endpoints
+│   ├── middleware.py    # PII-safe request logging + X-Request-ID
 │   ├── schemas.py       # Pydantic v2 models and cross-field rules
 │   └── validators.py    # Pure warning logic (no FastAPI dependency)
 ├── sample_data/
@@ -16,6 +19,9 @@ insure-digitizer/
 │   ├── invalid_dates.json
 │   ├── invalid_nominees.json
 │   └── invalid_amounts.json
+├── tests/
+│   └── test_policies.py # Automated pytest suite
+├── .env.example
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -43,13 +49,29 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Run the server
+### 3. Environment variables (optional)
+
+Copy `.env.example` to `.env` locally if you want to customize settings (never commit `.env`):
+- `APP_NAME` (default: `Insure Digitizer - Policy JSON Validator API`)
+- `APP_VERSION` (default: `0.1.0`)
+- `APP_ENV` (`dev` or `prod`, default: `dev`)
+- `EXPIRY_WARNING_DAYS` (integer `>= 0`, default: `30`)
+
+### 4. Run the server
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
 The API runs at `http://127.0.0.1:8000` (interactive OpenAPI docs at `http://127.0.0.1:8000/docs`).
+
+## Running Automated Tests
+
+```bash
+pytest -v
+```
+
+All tests use synthetic data and deterministic date mocking, so they pass reliably on any date.
 
 ## Testing with `curl`
 
